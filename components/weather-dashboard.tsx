@@ -19,17 +19,10 @@ import {
 import type { WeatherData } from "@/lib/weather"
 import { celsiusToFahrenheit, getWeatherIcon } from "@/lib/weather"
 import Link from "next/link"
-import Image from "next/image"
-
-interface UserInfo {
-  name: string | null
-  email: string | null
-  picture: string | null
-}
 
 const fetcher = (url: string) => fetch(url).then((r) => r.json())
 
-export function WeatherDashboard({ user }: { user: UserInfo }) {
+export function WeatherDashboard() {
   const [unit, setUnit] = useState<"C" | "F">("C")
   const [coords, setCoords] = useState<{ lat: number; lon: number } | null>(
     null
@@ -113,36 +106,16 @@ export function WeatherDashboard({ user }: { user: UserInfo }) {
       <div className="mx-auto flex max-w-lg flex-col gap-4">
         {/* Header */}
         <div className="flex items-center justify-between">
-          <div className="flex items-center gap-2">
-            <Link href="/">
-              <Button
-                variant="ghost"
-                size="icon"
-                className="rounded-xl text-[#64748b] hover:text-[#1e293b]"
-              >
-                <ArrowLeft className="size-5" />
-                <span className="sr-only">Back to home</span>
-              </Button>
-            </Link>
-            <div className="flex items-center gap-2">
-              {user.picture ? (
-                <Image
-                  src={user.picture}
-                  alt={user.name ?? "User avatar"}
-                  width={28}
-                  height={28}
-                  className="rounded-full"
-                />
-              ) : (
-                <div className="flex size-7 items-center justify-center rounded-full bg-[#e2e8f0] text-xs font-medium text-[#64748b]">
-                  {(user.name ?? user.email ?? "U").charAt(0).toUpperCase()}
-                </div>
-              )}
-              <span className="hidden text-sm text-[#64748b] sm:inline">
-                {user.name ?? user.email}
-              </span>
-            </div>
-          </div>
+          <Link href="/">
+            <Button
+              variant="ghost"
+              size="icon"
+              className="rounded-xl text-[#64748b] hover:text-[#1e293b]"
+            >
+              <ArrowLeft className="size-5" />
+              <span className="sr-only">Back to home</span>
+            </Button>
+          </Link>
           <div className="flex items-center gap-2">
             <Button
               variant="ghost"
@@ -175,15 +148,6 @@ export function WeatherDashboard({ user }: { user: UserInfo }) {
                 °F
               </button>
             </div>
-            <a href="/auth/logout">
-              <Button
-                variant="ghost"
-                size="sm"
-                className="rounded-xl text-xs text-[#94a3b8] hover:text-[#ef4444]"
-              >
-                Log out
-              </Button>
-            </a>
           </div>
         </div>
 
