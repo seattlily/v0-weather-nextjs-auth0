@@ -24,22 +24,14 @@ export default function HomePage() {
           </p>
         </div>
 
-        <div className="flex flex-col items-center gap-3">
-          <Link href="/weather">
-            <Button
-              size="lg"
-              className="rounded-xl bg-[#1e293b] px-8 text-white hover:bg-[#334155]"
-            >
-              Check Weather
-            </Button>
-          </Link>
+        <Link href="/weather">
           <Button
-            variant="ghost"
-            className="rounded-xl text-[#64748b] hover:text-[#1e293b]"
+            size="lg"
+            className="rounded-xl bg-[#1e293b] px-8 text-white hover:bg-[#334155]"
           >
-            Log in
+            Check Weather
           </Button>
-        </div>
+        </Link>
       </div>
     </main>
   )
