@@ -8,17 +8,19 @@ export const metadata = {
 }
 
 export default async function WeatherPage() {
-  const session = await auth0.getSession()
+  const session = auth0 ? await auth0.getSession() : null
 
-  if (!session) {
+  if (!session && auth0) {
     redirect("/auth/login?returnTo=/weather")
   }
 
-  const user = {
-    name: session.user.name ?? null,
-    email: session.user.email ?? null,
-    picture: session.user.picture ?? null,
-  }
+  const user = session
+    ? {
+        name: session.user.name ?? null,
+        email: session.user.email ?? null,
+        picture: session.user.picture ?? null,
+      }
+    : undefined
 
   return <WeatherDashboard user={user} />
 }
