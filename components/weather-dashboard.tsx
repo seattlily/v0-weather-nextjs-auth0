@@ -19,10 +19,18 @@ import {
 import type { WeatherData } from "@/lib/weather"
 import { celsiusToFahrenheit, getWeatherIcon } from "@/lib/weather"
 import Link from "next/link"
+import ProfileCard from "@/components/profile-card"
+import LogoutButton from "@/components/logout-button"
+
+interface UserInfo {
+  name: string | null
+  email: string | null
+  picture: string | null
+}
 
 const fetcher = (url: string) => fetch(url).then((r) => r.json())
 
-export function WeatherDashboard() {
+export function WeatherDashboard({ user }: { user?: UserInfo }) {
   const [unit, setUnit] = useState<"C" | "F">("C")
   const [coords, setCoords] = useState<{ lat: number; lon: number } | null>(
     null
@@ -106,16 +114,25 @@ export function WeatherDashboard() {
       <div className="mx-auto flex max-w-lg flex-col gap-4">
         {/* Header */}
         <div className="flex items-center justify-between">
-          <Link href="/">
-            <Button
-              variant="ghost"
-              size="icon"
-              className="rounded-xl text-[#64748b] hover:text-[#1e293b]"
-            >
-              <ArrowLeft className="size-5" />
-              <span className="sr-only">Back to home</span>
-            </Button>
-          </Link>
+          <div className="flex items-center gap-2">
+            <Link href="/">
+              <Button
+                variant="ghost"
+                size="icon"
+                className="rounded-xl text-[#64748b] hover:text-[#1e293b]"
+              >
+                <ArrowLeft className="size-5" />
+                <span className="sr-only">Back to home</span>
+              </Button>
+            </Link>
+            {user && (
+              <ProfileCard
+                name={user.name}
+                email={user.email}
+                picture={user.picture}
+              />
+            )}
+          </div>
           <div className="flex items-center gap-2">
             <Button
               variant="ghost"
@@ -148,6 +165,7 @@ export function WeatherDashboard() {
                 °F
               </button>
             </div>
+            {user && <LogoutButton />}
           </div>
         </div>
 

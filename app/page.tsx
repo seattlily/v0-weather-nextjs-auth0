@@ -1,8 +1,7 @@
 "use client"
 
-import { Button } from "@/components/ui/button"
 import { Cloud, Sun, CloudRain } from "lucide-react"
-import Link from "next/link"
+import LoginButton from "@/components/login-button"
 
 export default function HomePage() {
   return (
@@ -24,14 +23,7 @@ export default function HomePage() {
           </p>
         </div>
 
-        <Link href="/weather">
-          <Button
-            size="lg"
-            className="rounded-xl bg-[#1e293b] px-8 text-white hover:bg-[#334155]"
-          >
-            Check Weather
-          </Button>
-        </Link>
+        <LoginButton />
       </div>
     </main>
   )
